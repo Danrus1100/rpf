@@ -28,11 +28,14 @@ public abstract class BlockModelWrapperMixin implements RpfItemModel, RpfBlockMo
     @Override
     public boolean rpf$doDelegate(ModelUpdateContext context, ItemStack stack, @Nullable ItemOwner owner, @Nullable ItemModel prev, TestsResultCollector collector){
         Identifier modelLink = this.rpf$modelLink;
-        // Vanilla links an item model "ns:path" to the block model "ns:item/path".
-        // Compare exactly: "contains" would also match "item/path_alt".
+        // A fallback branch that ends in a stock model means "this pack has nothing for this stack":
+        // the item's own model ("ns:item/path", "ns:block/path" for block items) or any vanilla one,
+        // e.g. crossbow_arrow / crossbow_pulling_0 when a pack copies the vanilla state tree.
         boolean delegate = this.rpf$isFallback()
                 && modelLink != null
-                && modelLink.equals(context.location().withPrefix("item/"));
+                && (modelLink.getNamespace().equals(Identifier.DEFAULT_NAMESPACE)
+                    || modelLink.equals(context.location().withPrefix("item/"))
+                    || modelLink.equals(context.location().withPrefix("block/")));
         String link = modelLink == null ? "null" : modelLink.toString();
         if (delegate) {
             collector.delegate(this.getClass(), ": " + link);

@@ -13,9 +13,8 @@ public abstract class RpfCompatPlugin implements IMixinConfigPlugin {
 
     //TODO: migrate to RpfCompatEntry with modloader things
     private static final Map<String, String> COMPAT_CLASSES = Map.of(
-            // rp-renames has no build for this Minecraft version yet
-            // "rprenames", "com.danrus.rpf.compat.rprenames.RpRenamesCompat",
-            "my-totem-doll", "com.danrus.rpf.compat.mtd.MtdCompat"
+            "rprenames", "com.danrus.rpf.compat.rprenames.RpRenamesCompat",
+            "my_totem_doll", "com.danrus.rpf.compat.mtd.MtdCompat"
     );
     private static boolean loaded = false;
     private static Predicate<String> modLoaded = modId -> false;
