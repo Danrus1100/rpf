@@ -24,6 +24,7 @@
     "items.select.UnbakedMixin",
     "items.select.UnbakedSwitchMixin",
     "load.BakingResultMixin",
+    "load.CuboidElementDeserializerMixin",
     "load.ModelBakeryMixin",
     "load.ModelManagerMixin"
   ]

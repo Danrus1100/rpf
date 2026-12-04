@@ -91,7 +91,8 @@ dependencies {
     fabricImplementation("maven.modrinth:my_totem_doll:${prop("deps.mtd.fabric")}")
     neoforgeImplementation("maven.modrinth:my_totem_doll:${prop("deps.mtd.neoforge")}")
 
-//    fabricImplementation("maven.modrinth:rp-renames:${prop("deps.rpr")}")
+    commonCompileOnly("maven.modrinth:rp-renames:${prop("deps.rpr")}")
+    fabricImplementation("maven.modrinth:rp-renames:${prop("deps.rpr")}")
 }
 
 manifests {
@@ -100,7 +101,7 @@ manifests {
         version = prop("mod.version")
         displayName = prop("mod.name")
         description = prop("mod.description")
-        authors = listOf(prop("mod.author"))
+        authors = listOf(prop("mod.author"), "DeL1TMe")
         homepage = "https://danrus1100.github.io/rtp-rpf-docs/"
         sourcesUrl = "https://github.com/Danrus1100/rpf"
         issueTrackerUrl = "https://github.com/Danrus1100/rpf/issues"
@@ -110,8 +111,7 @@ manifests {
         dependency("minecraft", DependencyType.REQUIRED, "[$minecraftVersion,26.4)")
 
         mixin("rpf.mixins.json", Side.CLIENT)
-        // rp-renames has no build for this Minecraft version yet
-        // mixin("rpf.rpr.mixins.json", Side.CLIENT)
+        mixin("rpf.rpr.mixins.json", Side.CLIENT)
     }
 
     fabricModJson(sourceSets.fabric.get()) {
